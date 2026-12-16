@@ -178,6 +178,76 @@ table{font-size:14px}td,th{padding:11px 12px}
 @media(prefers-reduced-motion:reduce){.sidebar,.bar{transition:none}}
 @media print{.menu-backdrop{display:none!important}}
 
+
+/* Unified A4 landscape document: preview, print, PDF, shared image */
+dialog.paper-mode{width:min(1220px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+.paper-mode .toolbar{padding:0 0 12px;justify-content:flex-start}
+.paper-preview{padding:12px;background:#dce7ed;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;border-radius:9px}
+.paper-preview .paper{flex:none;margin:0;box-shadow:0 3px 14px #10263c22}
+.paper{width:1120px;height:792px;padding:28px 30px 22px;margin:0;display:flex;flex-direction:column;gap:0;border:0;overflow:hidden;background:#fff;color:#102b43;font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.35;box-sizing:border-box;direction:rtl;isolation:isolate}
+.paper:before{inset:auto;top:282px;left:385px;width:350px;height:350px;border-radius:50%;opacity:.045}
+.paper *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.paper-content{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
+.paper-content>*{flex-shrink:0}
+.paper-brand{display:flex;gap:15px;align-items:center;border:0;border-radius:0;padding:0 0 12px;background:transparent;border-bottom:2px solid #1c6578;color:#0a3454}
+.paper-brand img{width:76px;height:76px;flex:0 0 76px;object-fit:contain;border-radius:50%}
+.paper-company{flex:1;min-width:0}
+.paper-company strong{display:block;font-size:24px;line-height:1.45;letter-spacing:0;font-weight:800;white-space:normal}
+.paper-company span{display:block;font-size:14px;font-weight:500;color:#496579;margin-top:4px;line-height:1.5}
+.paper-warehouse{width:222px;flex:0 0 222px;border-right:1px solid #c6d7e1;padding-right:14px;min-width:0}
+.paper-warehouse small{display:block;font-size:12px;color:#5e7788;text-align:right;direction:rtl;margin:0 0 5px}
+.paper-warehouse b{display:block;font-size:16px;line-height:1.45;color:#173c56}
+.paper-heading{background:#103d5a;color:#fff;min-height:46px;padding:8px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:7px;font-size:22px;line-height:1.35;border-right:7px solid #15949a}
+.paper-heading strong{font-size:22px;line-height:1.35}
+.paper-heading .paper-state{font-size:14px;font-weight:700;color:#fff;display:inline-block;border:1px solid #a4ccd4;border-radius:5px;padding:4px 12px;line-height:1.3}
+.paper-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.paper-field{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:45px;border:1px solid #cbd9e2;border-radius:5px;padding:5px 10px;background:#f7fafb;overflow:visible}
+.paper-field span{display:block;background:none;padding:0;border:0;min-width:0;color:#567184;font-size:11.5px;font-weight:500;line-height:1.2}
+.paper-field b{display:block;padding:0;font-size:14px;font-weight:800;line-height:1.35;color:#122f47;white-space:normal}
+.paper-table{table-layout:fixed;border-collapse:collapse;width:100%;margin:0;border:1px solid #b0c3cf;font-size:14px;direction:rtl}
+.paper-table th,.paper-table td{width:auto!important;max-width:none;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:center;border:1px solid #b0c3cf;padding:6px 7px;vertical-align:middle}
+.paper-table th{font-size:13px;color:#fff;background:#28536d;font-weight:800;min-height:34px}
+.paper-table td{height:58px;font-size:14px;color:#17354b;background:#ffffffeb}
+.paper-table tbody tr:nth-child(even) td{background:#f2f7fa}
+.paper-table td:nth-child(4){text-align:right}
+.paper-table td strong{font-size:14px;display:block;line-height:1.35}
+.paper-table .paper-en{font-size:11px;line-height:1.3;color:#607889;direction:ltr;text-align:right;margin-top:3px}
+.paper-table td:nth-child(3),.paper-table td:nth-child(6){font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
+.paper-photo{width:76px;height:48px;margin:auto;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1.25;color:#5e7280}
+.paper-table .paper-photo img{display:block;width:76px;height:48px;max-width:100%;max-height:100%;object-fit:contain}
+.paper-photo img[hidden]{display:none!important}
+.paper-note{border:1px solid #d3dfe6;padding:7px 10px;background:#fbfcfd;border-radius:5px;font-size:12px;margin:0;color:#244157;line-height:1.45;white-space:pre-wrap}
+.paper-note b{color:#103d5a;font-weight:800;margin-left:5px}
+.paper-signatures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:auto 0 0;padding-top:4px}
+.paper-signature{display:flex;flex-direction:column;align-items:center;border:1px solid #b9ccd9;border-radius:6px;background:#fff;padding:0;overflow:hidden;min-height:78px;text-align:center}
+.paper-signature strong{display:block;flex:none;width:100%;font-size:13px;line-height:1.4;background:#edf4f7;border-bottom:1px solid #d3e0e7;padding:5px;color:#123d56}
+.paper-signature .signature-line{height:30px;width:78%;margin:8px auto 5px;border:0;border-bottom:1px dashed #78909d}
+.paper-footer{position:static;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-shrink:0;border:0;border-top:2px solid #1c7e86;margin-top:10px;padding-top:6px;color:#4b6374;font-size:11px;line-height:1.3;bottom:auto;right:auto;left:auto}
+.paper-footer b{font-size:11px}
+.print-stage{position:absolute;inset:auto;top:0;left:-20000px;width:1120px;pointer-events:none}
+@media print{
+ html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important}
+ .print-stage{position:static!important;display:block!important;width:auto!important;left:auto!important;top:auto!important}
+ .print-stage .paper{width:1120px!important;height:792px!important;margin:0!important;box-shadow:none!important;break-inside:avoid;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .print-stage .paper:last-child{break-after:auto;page-break-after:auto}
+ @page{size:A4 landscape;margin:0}
+}
+
+
+/* Each document type shares one layout, with a distinct accent. */
+.paper{--doc-dark:#123f60;--doc-accent:#1a82a1;--doc-table:#28536d;--doc-pale:#edf4f7}
+.paper.type-issue{--doc-dark:#163e66;--doc-accent:#2386c0;--doc-table:#305d85;--doc-pale:#eaf2f9}
+.paper.type-receipt{--doc-dark:#14523f;--doc-accent:#249468;--doc-table:#286b55;--doc-pale:#e9f5ee}
+.paper.type-transfer{--doc-dark:#4c3a73;--doc-accent:#9270c3;--doc-table:#69528f;--doc-pale:#f1edf8}
+.paper.type-return{--doc-dark:#78511e;--doc-accent:#d29a38;--doc-table:#936d37;--doc-pale:#fbf4e6}
+.paper.type-disposal{--doc-dark:#78333d;--doc-accent:#bf5868;--doc-table:#984b55;--doc-pale:#faedf0}
+.paper.type-adjustment{--doc-dark:#225961;--doc-accent:#29929a;--doc-table:#39777e;--doc-pale:#e8f5f5}
+.paper .paper-heading{background:var(--doc-dark);border-right-color:var(--doc-accent)}
+.paper .paper-brand{border-bottom-color:var(--doc-accent)}
+.paper .paper-table th{background:var(--doc-table)}
+.paper .paper-signature strong{background:var(--doc-pale)}
+.paper .paper-footer{border-top-color:var(--doc-accent)}
+
 </style>
 </head>
 <body>
@@ -314,8 +384,8 @@ async function rows(n,p={}){let a=[];for(let from=0;;from+=500){const {data,erro
 function optsWarehouse(flag='view',withAll=false){return [...(withAll?[['','كل المستودعات']]:[]),...S.access.filter(a=>a['can_'+flag]).map(a=>[a.warehouse_id,a.name])];}
 async function load(){S.access=await rows('ui_my_access');if(S.w&&!access(S.w).can_view)S.w='';[S.items,S.orders,S.moves]=await Promise.all([rows('ui_catalog',{p_warehouse_id:null}),rows('ui_orders',{p_warehouse_id:null}),rows('ui_movements',{p_warehouse_id:null,p_from:null,p_to:null})]);S.values=(await Promise.all(S.access.filter(a=>a.can_view_cost).map(async a=>(await rows('get_warehouse_valuation',{p_warehouse_id:a.warehouse_id})).map(v=>({...v,warehouse_id:a.warehouse_id}))))).flat();filters();}
 function filters(){$('#warehouseFilter').innerHTML=optsWarehouse('view',true).map(([v,l])=>option(v,l,S.w)).join('');const p=[...new Set(S.orders.map(o=>o.project).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));if(S.project&&!p.includes(S.project))S.project='';$('#projectFilter').innerHTML=[['','كل المشاريع'],...p.map(x=>[x,x])].map(([v,l])=>option(v,l,S.project)).join('');$('#periodFilter').value=S.period;}
-function showModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;const m=$('#modal');if(!m.open)m.showModal();icons();refreshPhotos();}
-function closeModal(){if($('#modal').open)$('#modal').close();$('#modalBody').innerHTML='';}
+function showModal(title,body){$('#modal').classList.remove('paper-mode');$('#printStage').replaceChildren();$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;const m=$('#modal');if(!m.open)m.showModal();icons();refreshPhotos();}
+function closeModal(){if($('#modal').open)$('#modal').close();$('#modalBody').innerHTML='';$('#printStage').replaceChildren();}
 function photo(path,zoom=false,cls=''){return '<div class="'+(cls||'item-photo')+'" '+(zoom&&path?'data-action="zoom" data-path="'+E(path)+'" role="button" tabindex="0" aria-label="تكبير الصورة"':'')+'>'+ (path?'<img data-img="'+E(path)+'" alt="صورة الصنف" style="display:none"><span class="image-placeholder">'+icon('package')+'</span>':icon('package'))+'</div>';}
 async function imageUrl(path){if(!path)return '';if(/^https:\/\//i.test(path))return path;const cached=S.photos.get(path);if(cached&&cached.until>Date.now())return cached.url;const bucket=path.includes('/')?'warehouse-media-private':'warehouse-images';const {data,error}=await db.storage.from(bucket).createSignedUrl(path,600);if(error)return '';S.photos.set(path,{url:data.signedUrl,until:Date.now()+540000});return data.signedUrl;}
 async function refreshPhotos(root=document){await Promise.all([...root.querySelectorAll('img[data-img]')].map(async el=>{const u=await imageUrl(el.dataset.img);if(u&&el.isConnected){el.crossOrigin='anonymous';el.onload=()=>{el.style.display='';if(el.nextElementSibling)el.nextElementSibling.hidden=true;};el.onerror=()=>{el.style.display='none';};el.src=u;}}));}
@@ -352,11 +422,99 @@ showModal((T[o.order_type]||o.order_type)+' #'+o.order_no,meta+rowsHtml+'<div cl
 function processForm(op){const {o,lines}=S.detail;let fields='';if(op==='approved'&&o.order_type==='receipt')fields='<div class="notice">تكلفة الوحدة بالريال (بدون ضريبة قابلة للاسترداد). مواد المالك غير المسعرة: اترك التكلفة فارغة.</div>'+lines.map(l=>field(l.name_ar+' — '+num(l.quantity)+' '+l.unit,input('cost_'+l.item_id,'',item(l.item_id).ownership_type!=='owner','number','min="0" step="any"'))).join('');if(op==='partial')fields=lines.filter(l=>remain(l)>0).map(l=>field(l.name_ar+' | المتبقي '+num(remain(l)),input('partial_'+l.item_id,0,false,'number','min="0" max="'+remain(l)+'" step="any"'))).join('');if(op==='receive'&&o.order_type==='transfer')fields='<div class="notice">اختيار الصنف المقابل اختياري؛ الربط التلقائي بالكود إذا كان متوافقًا.</div>'+lines.map(l=>field(l.name_ar,select('map_'+l.item_id,[['','مطابقة تلقائية'],...S.items.filter(x=>x.active&&x.warehouse_id===o.destination_warehouse_id).map(x=>[x.id,x.serial+' — '+x.name_ar])],''))).join('');
 showModal('تأكيد '+(actionsFor(o).find(x=>x[0]===op)?.[1]||op),'<form id="processForm" data-op="'+op+'"><div class="form-grid">'+fields+field('الملاحظات / السبب',note('notes','',['cancel','rejected','cancel_remaining'].includes(op)),true)+'</div><div class="form-actions"><button class="btn primary" type="submit">تأكيد</button>'+button('رجوع','back-order','','ghost')+'</div></form>');}
 async function processSubmit(f){const {o,lines}=S.detail,op=f.dataset.op,data=new FormData(f),costs=op==='approved'&&o.order_type==='receipt'?lines.map(l=>{const v=data.get('cost_'+l.item_id);return {item_id:l.item_id,unit_cost:v===''||v===null?null:Number(v)};}):null,mapping=op==='receive'&&o.order_type==='transfer'?lines.filter(l=>data.get('map_'+l.item_id)).map(l=>({source_item_id:l.item_id,destination_item_id:data.get('map_'+l.item_id)})):[],partial=op==='partial'?lines.map(l=>({item_id:l.item_id,quantity:Number(data.get('partial_'+l.item_id)||0)})).filter(x=>x.quantity>0):op==='cancel_remaining'?[]:null;if(op==='partial'&&!partial.length)throw Error('حدد كمية واحدة على الأقل.');const p={p_order_id:o.id,p_action:op,p_notes:String(data.get('notes')||'').trim()||null,p_costs:costs,p_mapping:mapping,p_partial_items:partial,p_operation_id:null};if(['partial','cancel_remaining'].includes(op)){const k=JSON.stringify(p);if(!S.retry.has(k))S.retry.set(k,uuid());p.p_operation_id=S.retry.get(k);}await rpc('ui_process_order',p);await load();render();await openOrder(o.id);toast('تم تنفيذ الإجراء بنجاح.');}
-function paperPages(){const {o,lines}=S.detail,logo=$('.brand img').src||$('.login-brand img').src;const executed=['completed','partial','in_transit'].includes(o.status),title=(o.order_type==='issue'?(executed?'إذن صرف مواد':'طلب صرف مواد'):T[o.order_type])||o.order_type;let arr=lines.filter(l=>!(o.order_type==='issue'&&executed&&Number(l.executed_quantity)<=0));if(!arr.length)arr=lines;const sets=[];for(let i=0;i<arr.length;i+=4)sets.push(arr.slice(i,i+4));if(!sets.length)sets.push([]);return sets.map((ls,i)=>'<section class="paper"><div class="paper-brand"><img src="'+logo+'" alt="شعار الشركة"><div><strong>ركن سنابل للمقاولات الكهروميكانيكية للمباني</strong><span>'+E(wh(o.warehouse_id))+'</span></div></div><div class="paper-heading"><strong>'+E(title)+'</strong><span>'+E(ST[o.status]||o.status)+'</span></div><div class="paper-fields">'+[['رقم الطلب','#'+o.order_no],['التاريخ',date(o.completed_at||o.created_at)],['مقدم الطلب',o.requester],['المشروع',o.project],['القسم',o.department],['التخصص',o.specialty],...(o.destination_warehouse_id?[['إلى المستودع',wh(o.destination_warehouse_id)]]:[]),...(o.reference_no?[['رقم المرجع',o.reference_no]]:[])].map(([k,v])=>'<div class="paper-field"><span>'+E(k)+'</span><b>'+E(v||'—')+'</b></div>').join('')+'</div><table class="paper-table"><thead><tr><th>م</th><th>صورة الصنف</th><th>الكود</th><th>اسم الصنف / الوصف</th><th>الوحدة</th><th>'+ (o.order_type==='issue'&&executed?'الكمية المصروفة':'الكمية المطلوبة')+'</th></tr></thead><tbody>'+ls.map((l,j)=>'<tr><td>'+(i*4+j+1)+'</td><td>'+ (l.image_url?'<img data-img="'+E(l.image_url)+'" alt="" style="display:none"><span>—</span>':'—')+'</td><td>'+E(l.serial)+'</td><td><strong>'+E(l.name_ar)+'</strong><div class="small-text">'+E(l.name_en)+'</div></td><td>'+E(l.unit)+'</td><td>'+num(o.order_type==='issue'&&executed?l.executed_quantity:l.quantity)+'</td></tr>').join('')+'</tbody></table><div class="paper-note">الملاحظات: '+E(o.notes||'—')+'</div>'+(i===sets.length-1?'<div class="paper-signatures">'+['طالب الصرف','توقيع المستلم','أمين المخازن','توقيع الإدارة'].map(x=>'<div class="paper-signature"><b>'+x+'</b><span>التوقيع: ........................</span></div>').join('')+'</div>':'')+'<footer class="paper-footer"><span>رقم الطلب: '+E(o.order_no)+'</span><span>صفحة '+(i+1)+' من '+sets.length+'</span></footer></section>').join('');}
-function preview(){showModal('بطاقة الطلب', '<div class="toolbar">'+button('تنزيل PDF','pdf','','primary','file-down')+button('تنزيل صورة','png','','ghost','image')+button('مشاركة الصور / واتساب','share','','ghost','share-2')+button('طباعة','print','','ghost','printer')+button('رجوع','back-order','','ghost')+'</div><div class="paper-preview">'+paperPages()+'</div>');}
-async function preparePaper(){const p=$('#printStage');p.innerHTML=paperPages();await refreshPhotos(p);if(document.fonts)await document.fonts.ready;await Promise.all([...p.querySelectorAll('img')].map(img=>img.complete?Promise.resolve():new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});setTimeout(r,3500);})));return [...p.querySelectorAll('.paper')];}
+
+function paperContext(){
+ const {o,lines}=S.detail,logo=$('.brand img').src||$('.login-brand img').src;
+ const executed=['completed','partial','in_transit'].includes(o.status);
+ const title=(o.order_type==='issue'?(executed?'إذن صرف مواد':'طلب صرف مواد'):T[o.order_type])||o.order_type;
+ const rows=lines.filter(l=>!(o.order_type==='issue'&&executed&&Number(l.executed_quantity)<=0));
+ const fields=[['رقم الطلب','#'+o.order_no],['التاريخ',date(o.completed_at||o.created_at)],['مقدم الطلب',o.requester],['المشروع',o.project],['القسم',o.department],['التخصص',o.specialty],...(o.destination_warehouse_id?[['إلى المستودع',wh(o.destination_warehouse_id)]]:[]),...(o.supplier_name?[['المورد',o.supplier_name]]:[]),...(o.reference_no?[['رقم المرجع',o.reference_no]]:[]),...(o.purchase_order_no?[['أمر الشراء',o.purchase_order_no]]:[])];
+ return {o,logo,executed,title,rows:(rows.length?rows:lines).map((l,i)=>({l,i:i+1})),fields};
+}
+function paperTemplate(c,page,i=1,total=1){
+ const {o,logo,executed,title,fields}=c;
+ const qtyLabel=o.order_type==='issue'&&executed?'الكمية المصروفة':'الكمية المطلوبة';
+ const rowHtml=page.rows.map(({l,i})=>'<tr><td>'+i+'</td><td><div class="paper-photo">'+(l.image_url?'<img data-paper-img="'+E(l.image_url)+'" alt="صورة الصنف" hidden><span>صورة الصنف</span>':'—')+'</div></td><td>'+E(l.serial)+'</td><td><strong>'+E(l.name_ar)+'</strong>'+(l.name_en?'<div class="paper-en">'+E(l.name_en)+'</div>':'')+'</td><td>'+E(l.unit)+'</td><td>'+E(num(o.order_type==='issue'&&executed?l.executed_quantity:l.quantity))+'</td></tr>').join('');
+ const tableHtml=page.rows.length?'<table class="paper-table"><colgroup><col style="width:4%"><col style="width:11%"><col style="width:14%"><col style="width:43%"><col style="width:12%"><col style="width:16%"></colgroup><thead><tr><th>م</th><th>صورة الصنف</th><th>الكود</th><th>اسم الصنف / الوصف</th><th>الوحدة</th><th>'+qtyLabel+'</th></tr></thead><tbody>'+rowHtml+'</tbody></table>':'';
+ const note=page.notes!==null?'<div class="paper-note"><b>الملاحظات'+(page.cont?' (تابع)':'')+':</b> '+E(page.notes||'—')+'</div>':'';
+ const signatures=page.sign?'<div class="paper-signatures">'+[o.order_type==='issue'?'طالب الصرف':'مقدم الطلب',['adjustment','disposal'].includes(o.order_type)?'توقيع المنفذ':'توقيع المستلم','أمين المخازن','توقيع الإدارة'].map(x=>'<div class="paper-signature"><strong>'+x+'</strong><div class="signature-line"></div></div>').join('')+'</div>':'';
+ return '<section class="paper type-'+(['issue','receipt','transfer','return','disposal','adjustment'].includes(o.order_type)?o.order_type:'other')+'"><div class="paper-content"><div class="paper-brand"><img src="'+E(logo)+'" alt="شعار الشركة"><div class="paper-company"><strong>ركن سنابل للمقاولات الكهروميكانيكية للمباني</strong><span>إدارة المخازن والمستودعات</span></div><div class="paper-warehouse"><small>المستودع</small><b>'+E(wh(o.warehouse_id))+'</b></div></div><div class="paper-heading"><strong>'+E(title)+'</strong><span class="paper-state">'+E(ST[o.status]||o.status)+'</span></div><div class="paper-fields">'+fields.map(([k,v])=>'<div class="paper-field"><span>'+E(k)+'</span><b>'+E(v||'—')+'</b></div>').join('')+'</div>'+tableHtml+note+signatures+'</div><footer class="paper-footer"><b>رقم الطلب: '+E(o.order_no)+'</b><span>إدارة المخازن والمستودعات</span><span>صفحة '+i+' من '+total+'</span></footer></section>';
+}
+function paperFits(p){
+ const body=p.querySelector('.paper-content'),footer=p.querySelector('.paper-footer');
+ const b=body.getBoundingClientRect(),f=footer.getBoundingClientRect();
+ return body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1&&b.bottom<=f.top+1&&[...body.querySelectorAll('.paper-field,.paper-table th,.paper-table td,.paper-company,.paper-warehouse,.paper-note')].every(x=>x.scrollWidth<=x.clientWidth+1);
+}
+function paginatePaper(c,fits){
+ const pages=[];let page={rows:[],notes:null,cont:false,sign:true};
+ if(!fits(page))throw Error('بيانات ترويسة الطلب طويلة جدًا ولا تتسع في صفحة A4؛ راجع طول البيانات.');
+ for(const row of c.rows){
+  const next={...page,rows:[...page.rows,row]};
+  if(next.rows.length<=4&&fits(next)){page=next;continue;}
+  if(!page.rows.length)throw Error('وصف أحد الأصناف طويل جدًا للطباعة في صفحة A4. اختصر الوصف دون تغيير الكميات.');
+  pages.push({...page,sign:false});page={rows:[row],notes:null,cont:false,sign:true};
+  if(!fits(page))throw Error('وصف أحد الأصناف طويل جدًا للطباعة في صفحة A4. اختصر الوصف دون تغيير الكميات.');
+ }
+ // Reserve signature space on the last page; keep long notes intact by flowing onto extra pages.
+ const chars=Array.from(String(c.o.notes||'—'));let offset=0;
+ while(offset<chars.length){
+  const remaining=chars.length-offset,limit=Math.min(remaining,2000);let low=0,high=limit;
+  while(low<high){const mid=Math.ceil((low+high)/2);const test={...page,notes:chars.slice(offset,offset+mid).join(''),cont:offset>0};if(fits(test))low=mid;else high=mid-1;}
+  if(low===0){if(!page.rows.length&&page.notes===null)throw Error('تعذر تنسيق ملاحظات الطلب في صفحة A4.');pages.push({...page,sign:false});page={rows:[],notes:null,cont:offset>0,sign:true};continue;}
+  let take=low;
+  if(offset+take<chars.length&&take>30){const chunk=chars.slice(offset,offset+take).join(''),last=chunk.lastIndexOf(' ');if(last>chunk.length*.7)take=Array.from(chunk.slice(0,last+1)).length;}
+  page={...page,notes:chars.slice(offset,offset+take).join(''),cont:offset>0};offset+=take;
+  if(offset<chars.length){pages.push({...page,sign:false});page={rows:[],notes:null,cont:true,sign:true};}
+ }
+ pages.push(page);return pages;
+}
+async function paperImageData(path){
+ try{
+  const url=await imageUrl(path);if(!url)return '';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  try{
+   const r=await fetch(url,{signal:controller.signal,credentials:'omit'});if(!r.ok)return '';
+   const blob=await r.blob();if(!/^image\//i.test(blob.type))return '';
+   return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
+  }finally{clearTimeout(timer);}
+ }catch(_){return '';}
+}
+async function preparePaper(){
+ const stage=$('#printStage'),c=paperContext();
+ if(document.fonts)await document.fonts.ready;
+ const models=paginatePaper(c,model=>{stage.innerHTML=paperTemplate(c,model);return paperFits(stage.firstElementChild);});
+ stage.innerHTML=models.map((m,i)=>paperTemplate(c,m,i+1,models.length)).join('');
+ const images=[...stage.querySelectorAll('img[data-paper-img]')],paths=[...new Set(images.map(img=>img.dataset.paperImg))],data=new Map();
+ // Resolve each protected photo once and embed it in the document, not in persistent storage.
+ for(let i=0;i<paths.length;i+=6)await Promise.all(paths.slice(i,i+6).map(async path=>data.set(path,await paperImageData(path))));
+ await Promise.all(images.map(async img=>{
+  const value=data.get(img.dataset.paperImg),label=img.nextElementSibling;
+  img.removeAttribute('data-paper-img');
+  if(value){try{if(typeof img.decode==='function'){img.src=value;await img.decode();}else{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=value;});}img.hidden=false;label.hidden=true;return;}catch(_){}}
+  img.hidden=true;label.textContent='تعذرت الصورة';
+ }));
+ const papers=[...stage.querySelectorAll('.paper')];
+ if(!papers.every(paperFits))throw Error('تعذر احتواء بيانات الطلب داخل حدود الورقة. لم يتم تصدير مستند مقصوص.');
+ if(images.some(img=>img.hidden))toast('بعض صور الأصناف لم تُحمّل؛ تم توضيح ذلك داخل المستند.',true);
+ return papers;
+}
+function fitPaperPreview(){
+ const p=$('.paper-preview');if(!p)return;const css=getComputedStyle(p);
+ const width=p.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+ for(const paper of p.querySelectorAll('.paper'))paper.style.zoom=Math.max(.1,Math.min(1,width/1120));
+}
+let paperResizeObserver;
+async function preview(){
+ showModal('بطاقة الطلب','<div class="toolbar">'+button('تنزيل PDF','pdf','','primary','file-down')+button('تنزيل صورة','png','','ghost','image')+button('مشاركة الصور / واتساب','share','','ghost','share-2')+button('طباعة','print','','ghost','printer')+button('رجوع','back-order','','ghost')+'</div><div class="paper-preview"></div>');
+ $('#modal').classList.add('paper-mode');
+ const papers=await preparePaper(),p=$('.paper-preview');if(!p)return;
+ p.replaceChildren(...papers.map(paper=>paper.cloneNode(true)));
+ fitPaperPreview();paperResizeObserver?.disconnect();
+ if(window.ResizeObserver){paperResizeObserver=new ResizeObserver(fitPaperPreview);paperResizeObserver.observe(p);}
+}
+window.addEventListener('resize',fitPaperPreview);
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
-async function exportPaper(mode){const papers=await preparePaper();if(mode==='print'||(mode==='pdf'&&(!window.html2canvas||!window.jspdf))){window.print();return;}if(!window.html2canvas)throw Error('تعذر تحميل مكتبة الصور. أعد المحاولة أو استخدم الطباعة.');const canv=[];for(const p of papers)canv.push(await window.html2canvas(p,{scale:1.6,useCORS:true,backgroundColor:'#ffffff',logging:false}));const n=S.detail.o.order_no;if(mode==='pdf'){const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});canv.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.93),'JPEG',0,0,297,210);});pdf.save('طلب-'+n+'.pdf');return;}const files=await Promise.all(canv.map((c,i)=>new Promise((res,rej)=>c.toBlob(b=>b?res(new File([b],'طلب-'+n+'-'+(i+1)+'.png',{type:'image/png'})):rej(Error('تعذر إنشاء الصورة')),'image/png'))));if(mode==='share'&&navigator.canShare?.({files})){try{await navigator.share({files,title:'طلب '+n});return;}catch(e){if(e.name==='AbortError')return;}}files.forEach(f=>download(f,f.name));if(mode==='share')toast('تم تنزيل الصور. أرفقها في واتساب.');}
+async function exportPaper(mode){const existing=[...$('#printStage').querySelectorAll('.paper')];const papers=existing.length&&existing.every(paperFits)?existing:await preparePaper();if(mode==='print'||(mode==='pdf'&&(!window.html2canvas||!window.jspdf))){window.print();return;}if(!window.html2canvas)throw Error('تعذر تحميل مكتبة الصور. أعد المحاولة أو استخدم الطباعة.');const canv=[];for(const p of papers)canv.push(await window.html2canvas(p,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false}));const n=S.detail.o.order_no;if(mode==='pdf'){const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});canv.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,297,210,undefined,'FAST');});pdf.save('طلب-'+n+'.pdf');return;}const files=await Promise.all(canv.map((c,i)=>new Promise((res,rej)=>c.toBlob(b=>b?res(new File([b],'طلب-'+n+'-'+(i+1)+'.png',{type:'image/png'})):rej(Error('تعذر إنشاء الصورة')),'image/png'))));if(mode==='share'&&navigator.canShare?.({files})){try{await navigator.share({files,title:'طلب '+n});return;}catch(e){if(e.name==='AbortError')return;}}files.forEach(f=>download(f,f.name));if(mode==='share')toast('تم تنزيل الصور. أرفقها في واتساب.');}
 function itemForm(id){const x=item(id),w=x.warehouse_id||((S.w&&allowed(S.w,'manage'))?S.w:optsWarehouse('manage')[0]?.[0]);if(!w)throw Error('لا توجد صلاحية إدارة الأصناف.');const metadata=[['serial','كود الصنف',true],['name_ar','اسم الصنف بالعربية',true],['name_en','اسم الصنف بالإنجليزية'],['category','التصنيف',true],['unit','الوحدة',true],['item_size','المقاس'],['specification','المواصفات'],['brand','الماركة'],['barcode','الباركود'],['storage_location','موقع التخزين']];showModal(id?'تعديل الصنف':'إضافة صنف','<form id="itemForm" data-id="'+E(id||'')+'"><div class="form-grid">'+field('المستودع',id?input('warehouse_label',wh(w),false,'text','readonly')+input('warehouse',w,false,'hidden'):select('warehouse',optsWarehouse('manage'),w,true))+metadata.map(([k,l,r])=>field(l,input(k,x[k],r,'text',id&&k==='serial'?'readonly':''))).join('')+field('الملكية',id?input('owner_label',x.ownership_type==='owner'?'مواد المالك':'الشركة',false,'text','readonly')+input('ownership_type',x.ownership_type,false,'hidden'):select('ownership_type',[['company','الشركة'],['owner','مواد المالك']],x.ownership_type||'company'))+field('حد إعادة الطلب',input('reorder_level',x.reorder_level||0,true,'number','min="0" step="any"'))+field('الصورة (PNG / JPEG / WebP)',input('image','',false,'file','accept="image/jpeg,image/png,image/webp"'))+field('ملاحظات',note('notes',x.notes),true)+'</div><p class="notice">إضافة الكميات أو تخفيضها يكون بإذن استلام أو تسوية معتمدة، لا بتعديل الرصيد مباشرة.</p><div class="form-actions"><button type="submit" class="btn primary">حفظ الصنف</button>'+button('إغلاق','close-modal','','ghost')+(id&&allowed(w,'view_cost')&&Number(x.quantity)>0?button('إعادة تقييم التكلفة','revalue','data-id="'+id+'"','ghost'):'')+'</div></form>');}
 async function uploadFile(bucket,w,f,max){if(!f?.size)throw Error('اختر الملف.');if(f.size>max)throw Error('حجم الملف أكبر من الحد المسموح.');const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'}[f.type];if(!ext)throw Error('صيغة الملف غير مدعومة.');const path=w+'/'+uuid()+'.'+ext;const {error}=await db.storage.from(bucket).upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;return path;}
 async function saveItem(f){const d=new FormData(f),id=f.dataset.id||null,w=d.get('warehouse'),data=Object.fromEntries(d);delete data.warehouse;delete data.warehouse_label;delete data.owner_label;delete data.image;const file=d.get('image');data.image_url=item(id).image_url||null;if(file?.size)data.image_url=await uploadFile('warehouse-media-private',w,file,2*1024*1024);await rpc('ui_save_item',{p_warehouse_id:w,p_item_id:id,p_data:data});await load();closeModal();render();toast('تم حفظ الصنف.');}
@@ -395,7 +553,7 @@ case 'back-order':renderOrder();break;
 case 'process':processForm(el.dataset.op);break;
 case 'close-modal':closeModal();break;
 case 'edit-order':{const {o,lines}=S.detail;startDraft('issue');Object.assign(S.draft,{warehouse:o.warehouse_id,requester:o.requester,project:o.project,department:o.department,specialty:o.specialty,notes:o.notes,lines:lines.map(l=>({item_id:l.item_id,quantity:l.quantity})),editId:o.id,expected:o.updated_at});closeModal();render();break;}
-case 'preview':preview();break;
+case 'preview':await preview();break;
 case 'pdf':case 'png':case 'share':case 'print':await exportPaper(a);break;
 case 'zoom':{const u=await imageUrl(el.dataset.path);if(!u)throw Error('الصورة غير متاحة.');showModal('صورة الصنف','<img class="zoom-image" src="'+E(u)+'" alt="صورة الصنف">');break;}
 case 'edit-item':itemForm(id);break;
