@@ -544,7 +544,62 @@ function stForm(title,id,body){showModal(title,'<form id="'+id+'"><div class="fo
 function stCsv(h,r,name){const esc=v=>'"'+String(v??'').replace(/^[=+@-](?=.)/,m=>typeof v==='number'||/^-?\d+(\.\d+)?$/.test(String(v))?m:"'"+m).replace(/"/g,'""')+'"';download(new Blob(['\ufeff'+[h,...r].map(x=>x.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),name+'.csv');}
 const stHeads=['الكود','الصنف','الوحدة','الدفتري','الفعلي','الفرق','ملاحظات'];const stRow=x=>[x.serial,x.name_ar||x.name_en,x.unit,x.system_quantity,x.counted_quantity,x.difference_quantity,x.notes];
 async function stPrint(){const {d}=S.st;const w=window.open('','_blank');if(!w)throw Error('اسمح بالنوافذ المنبثقة');const body='<h2>ركن سنابل للمقاولات الكهروميكانيكية للمباني</h2><h1>محضر جرد رقم '+E(d.stocktake_no)+'</h1><p>'+E(d.title)+' | '+E(wh(d.warehouse_id))+' | '+E(d.stocktake_date)+' | '+E(stockStatus[d.status])+'</p>'+table(['الصورة',...stHeads],d.items.map(x=>['<img data-path="'+E(x.image_url||'')+'">',...stRow(x).map(E)]))+'<h3>توقيعات اللجنة</h3>'+table(['الاسم','الوظيفة','الصفة','التوقيع اليدوي'],d.committee.map(m=>[E(m.member_name),E(m.job_title),E(m.committee_role),'........................']))+'<p>'+E(d.notes)+'</p>';w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>محضر جرد</title><style>body{font:14px Arial;color:#142c46;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #9aaaba;padding:7px}th{background:#e0edf5}img{max-width:55px;max-height:55px}tr{break-inside:avoid}thead{display:table-header-group}@page{size:A4;margin:12mm}</style>'+body+'</html>');w.document.close();await Promise.all([...w.document.querySelectorAll('img')].map(async im=>{try{const u=await imageUrl(im.dataset.path);if(u){im.src=u;await im.decode();}}catch(_){}}));if(!S.user){w.close();return;}w.focus();w.print();}
-async function stAction(a,el){const id=el.dataset.id;if(a==='st-new')return stNew();if(a==='st-refresh'){await stList();return render();}if(a==='st-open')return stOpen(id);const {d,items}=S.st,p={p_stocktake_id:d.id};if(a==='st-back')return stOpen(d.id);if(a==='st-add'){if(d.stocktake_type==='full'){await rpc('ui_load_stocktake_items',p);return stOpen(d.id);}const available=S.items.filter(x=>x.active&&x.warehouse_id===d.warehouse_id&&!items.some(y=>y.item_id===x.id));return stForm('اختيار الأصناف','stAdd',field('الأصناف','<div style="max-height:45vh;overflow:auto">'+available.map(x=>'<label style="display:block"><input type="checkbox" name="items" value="'+E(x.id)+'"> '+E(x.serial)+' — '+E(x.name_ar||x.name_en)+'</label>').join('')+'</div>',true));}if(a==='st-member')return stForm('عضو لجنة','stMember',field('الاسم',input('name','',true))+field('الوظيفة',input('job','',true))+field('الصفة',input('role','عضو اللجنة',true))+field('البريد (اختياري)',input('email','',false,'email')));if(a==='st-count'){const x=items.find(y=>y.item_id===id);stForm('عد '+x.serial,'stCount',field('الكمية الفعلية',input('qty',x.counted_quantity??'',true,'number','min="0" step="any"'))+field('ملاحظات',note('notes',x.notes||'')));$('#stCount').dataset.id=id;return;}if(a==='st-process'){const op=el.dataset.op;const notes=op==='rejected'?prompt('سبب الرفض'):null;if(op==='rejected'&&!notes?.trim())return;if(!confirm('تأكيد الإجراء؟'))return;await rpc('ui_process_stocktake',{...p,p_action:op,p_notes:notes});}if(a==='st-adjust')return stForm('طلب تسوية الجرد','stAdjust',field('مقدم الطلب',input('requester',S.profile.full_name,true))+field('المشروع',input('project','',true))+field('القسم',select('department',[['ميكانيكا','ميكانيكا'],['كهرباء','كهرباء'],['مدني','مدني'],['صيانة','صيانة']],'كهرباء',true)));if(a==='st-order'){await load();return openOrder(d.adjustment_order_id);}if(a==='st-print')return stPrint();if(a==='st-csv')return stCsv(stHeads,d.items.map(stRow),'stocktake-'+d.stocktake_no);if(a==='st-fin'){const r=await rows('ui_stocktake_financial_report',p);S.st.fin=r;const h=['الكود','الصنف','الدفتري','الفعلي','الفرق','تكلفة الوحدة','قيمة الفرق'];const rr=x=>[x.serial,x.name_ar,x.system_quantity,x.counted_quantity,x.difference_quantity,x.current_unit_cost,x.estimated_difference_value];const priced=r.filter(x=>x.pricing_status==='priced');showModal('التقرير المالي للجرد','<div class="notice">'+(d.status==='approved'?'تكلفة تاريخ الاعتماد':'قيم تقديرية قبل الاعتماد')+' | صافي الفروق المسعرة: '+money(priced.reduce((n,x)=>n+Number(x.estimated_difference_value),0))+'</div>'+button('تصدير Excel (CSV)','st-fin-csv','','ghost')+button('رجوع','st-back','','ghost')+panel('الأصناف المسعرة',table(h,priced.map(x=>rr(x).map(E))))+panel('غير المسعرة / تكلفة تاريخية مفقودة',table([...h,'الحالة'],r.filter(x=>x.pricing_status!=='priced').map(x=>[...rr(x).map(E),E(x.pricing_status==='unpriced'?'غير مسعر':'تكلفة تاريخية مفقودة')]))));return;}if(a==='st-fin-csv')return stCsv(['الكود','الصنف','الدفتري','الفعلي','الفرق','التكلفة','قيمة الفرق','الحالة'],S.st.fin.map(x=>[x.serial,x.name_ar,x.system_quantity,x.counted_quantity,x.difference_quantity,x.current_unit_cost,x.estimated_difference_value,x.pricing_status]),'stocktake-fin-'+d.stocktake_no);await stList();render();await stOpen(d.id);}
+const stOps={
+ submit:['إرسال للاعتماد','draft','pending_approval'],
+ approved:['اعتماد المحضر','pending_approval','approved'],
+ rejected:['رفض المحضر','pending_approval','rejected']
+};
+function stConfirm(op){
+ const d=S.st.d, config=stOps[op];
+ if(!config||d.status!==config[1])return;
+ showModal('تأكيد '+config[0]+' — محضر رقم '+d.stocktake_no,
+ '<div class="notice">'+E(wh(d.warehouse_id))+' — '+E(d.title)+'</div>'+
+ (op==='rejected'?'<label>سبب الرفض<textarea id="stReason" required></textarea></label>':
+ '<p>هذا الإجراء لا ينفّذ تسوية ولا يغيّر رصيد المخزن.</p>')+
+ '<div id="stFeedback" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;padding:10px"></div>'+
+ '<div class="toolbar">'+button('تأكيد '+config[0],'st-commit','data-op="'+op+'" data-id="'+E(d.id)+'"')+
+ button('رجوع','st-back','','ghost')+'</div>');
+}
+const stSending=new Set();
+async function stCommit(el){
+ const {op,id}=el.dataset, cfg=stOps[op], d=S.st.d;
+ const msg=$('#stFeedback');
+ if(!msg||!cfg||id!==d.id||d.status!==cfg[1]||el.disabled||stSending.has(id))return;
+ const notes=op==='rejected'?$('#stReason').value.trim():null;
+ if(op==='rejected'&&!notes){msg.textContent='اكتب سبب الرفض أولاً.';return;}
+ stSending.add(id);el.disabled=true;
+ const active=()=>msg.isConnected&&$('#modal').open&&S.st?.d===d;
+ msg.textContent='جارٍ التحقق من حالة المحضر…';
+ let sent=false,done=false;
+ try{
+   const p={p_stocktake_id:id};
+   const before=await rpc('ui_stocktake_document',p);
+   if(!active())return;
+   if(before.status===cfg[1]){
+     msg.textContent='جارٍ تنفيذ الإجراء…';
+     sent=true;
+     await rpc('ui_process_stocktake',{...p,p_action:op,p_notes:notes});
+     done=true;
+   }
+   if(!active())return;
+   await stOpen(id);
+   if(S.st?.d?.id!==id||!$('#modal').open)return;
+   const status=S.st.d.status;
+   const banner=document.createElement('div');
+   banner.className='notice';banner.setAttribute('role','status');
+   banner.textContent=(done&&status===cfg[2]?'تم تأكيد الإجراء. ':!sent?'تغيّرت الحالة من قبل، ولم يُكرر الإجراء. ':'لم يتم تأكيد النتيجة. ')+'حالة المحضر الآن — '+(stockStatus[status]||status);
+   $('#modalBody').prepend(banner);
+   try{await stList();render()}catch{banner.textContent+=' تعذر تحديث القائمة. حدّث الصفحة.'}
+ }catch(e){
+   if(!active())return;
+   msg.style.color='#96232b';
+   msg.textContent=(done?'تم تنفيذ الإجراء وتعذّر تحديث العرض. ':sent?'تعذر تأكيد النتيجة. ':'تعذر قراءة المحضر. ')+
+     'اضغط رجوع وراجع حالة المحضر قبل أي محاولة أخرى.\n'+err(e)+(e?.code?' ('+e.code+')':'');
+ }finally{stSending.delete(id)}
+}
+async function stAction(a,el){const id=el.dataset.id;if(a==='st-new')return stNew();if(a==='st-refresh'){await stList();return render();}if(a==='st-open')return stOpen(id);const {d,items}=S.st,p={p_stocktake_id:d.id};if(a==='st-back')return stOpen(d.id);if(a==='st-add'){if(d.stocktake_type==='full'){await rpc('ui_load_stocktake_items',p);return stOpen(d.id);}const available=S.items.filter(x=>x.active&&x.warehouse_id===d.warehouse_id&&!items.some(y=>y.item_id===x.id));return stForm('اختيار الأصناف','stAdd',field('الأصناف','<div style="max-height:45vh;overflow:auto">'+available.map(x=>'<label style="display:block"><input type="checkbox" name="items" value="'+E(x.id)+'"> '+E(x.serial)+' — '+E(x.name_ar||x.name_en)+'</label>').join('')+'</div>',true));}if(a==='st-member')return stForm('عضو لجنة','stMember',field('الاسم',input('name','',true))+field('الوظيفة',input('job','',true))+field('الصفة',input('role','عضو اللجنة',true))+field('البريد (اختياري)',input('email','',false,'email')));if(a==='st-count'){const x=items.find(y=>y.item_id===id);stForm('عد '+x.serial,'stCount',field('الكمية الفعلية',input('qty',x.counted_quantity??'',true,'number','min="0" step="any"'))+field('ملاحظات',note('notes',x.notes||'')));$('#stCount').dataset.id=id;return;}if(a==='st-process')return stConfirm(el.dataset.op);
+if(a==='st-commit')return stCommit(el);
+if(a==='st-adjust')return stForm('طلب تسوية الجرد','stAdjust',field('مقدم الطلب',input('requester',S.profile.full_name,true))+field('المشروع',input('project','',true))+field('القسم',select('department',[['ميكانيكا','ميكانيكا'],['كهرباء','كهرباء'],['مدني','مدني'],['صيانة','صيانة']],'كهرباء',true)));if(a==='st-order'){await load();return openOrder(d.adjustment_order_id);}if(a==='st-print')return stPrint();if(a==='st-csv')return stCsv(stHeads,d.items.map(stRow),'stocktake-'+d.stocktake_no);if(a==='st-fin'){const r=await rows('ui_stocktake_financial_report',p);S.st.fin=r;const h=['الكود','الصنف','الدفتري','الفعلي','الفرق','تكلفة الوحدة','قيمة الفرق'];const rr=x=>[x.serial,x.name_ar,x.system_quantity,x.counted_quantity,x.difference_quantity,x.current_unit_cost,x.estimated_difference_value];const priced=r.filter(x=>x.pricing_status==='priced');showModal('التقرير المالي للجرد','<div class="notice">'+(d.status==='approved'?'تكلفة تاريخ الاعتماد':'قيم تقديرية قبل الاعتماد')+' | صافي الفروق المسعرة: '+money(priced.reduce((n,x)=>n+Number(x.estimated_difference_value),0))+'</div>'+button('تصدير Excel (CSV)','st-fin-csv','','ghost')+button('رجوع','st-back','','ghost')+panel('الأصناف المسعرة',table(h,priced.map(x=>rr(x).map(E))))+panel('غير المسعرة / تكلفة تاريخية مفقودة',table([...h,'الحالة'],r.filter(x=>x.pricing_status!=='priced').map(x=>[...rr(x).map(E),E(x.pricing_status==='unpriced'?'غير مسعر':'تكلفة تاريخية مفقودة')]))));return;}if(a==='st-fin-csv')return stCsv(['الكود','الصنف','الدفتري','الفعلي','الفرق','التكلفة','قيمة الفرق','الحالة'],S.st.fin.map(x=>[x.serial,x.name_ar,x.system_quantity,x.counted_quantity,x.difference_quantity,x.current_unit_cost,x.estimated_difference_value,x.pricing_status]),'stocktake-fin-'+d.stocktake_no);await stList();render();await stOpen(d.id);}
 async function stSubmit(f){const v=new FormData(f);if(f.id==='stCreate'){const id=await rpc('ui_create_stocktake',{p_warehouse_id:v.get('warehouse'),p_stocktake_type:v.get('type'),p_title:v.get('title'),p_stocktake_date:v.get('date'),p_notes:v.get('notes')||null});await stList();render();return stOpen(id);}const {d}=S.st,p={p_stocktake_id:d.id};if(f.id==='stAdd')await rpc('ui_add_stocktake_items',{...p,p_item_ids:v.getAll('items')});if(f.id==='stMember')await rpc('ui_add_stocktake_member',{...p,p_member_name:v.get('name'),p_job_title:v.get('job'),p_committee_role:v.get('role'),p_email:v.get('email')||null});if(f.id==='stCount')await rpc('ui_record_stocktake_count',{...p,p_item_id:f.dataset.id,p_counted_quantity:Number(v.get('qty')),p_notes:v.get('notes')||null});if(f.id==='stAdjust'){await rpc('ui_create_stocktake_adjustment',{...p,p_requester:v.get('requester'),p_project:v.get('project'),p_department:v.get('department')});await load();}await stList();render();await stOpen(d.id);}
 
 async function navigate(page){setMenu(false);if(page==='stocktakes')await stList();if(page==='warehouses'||page==='users')await loadAdmin();if(page==='documents')await loadDocs();go(page);}
